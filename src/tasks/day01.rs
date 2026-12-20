@@ -75,6 +75,6 @@ mod tests {
     fn task_b() {
         let task = T::new(&format!("{DAY}"));
         let result = task.task_b();
-        assert_eq!(result, -1);
+        assert_eq!(result, 115458408);
     }
 }

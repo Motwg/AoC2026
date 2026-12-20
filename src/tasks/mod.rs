@@ -1,4 +1,5 @@
 pub mod day01;
+pub mod day02;
 
 pub trait Task {
     fn new(path: &str) -> Self;
