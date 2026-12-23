@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use crate::{shared, tasks::Task};
 
 pub struct Day02 {
@@ -22,8 +24,23 @@ impl Task for Day02 {
     }
 
     fn task_b(&self) -> i64 {
-        todo!()
+        let rearranged = rearrange(self.input.iter().next().unwrap().clone());
+        let mut robot = Robot::default();
+        let diff = vec!['r', 'v', 'b', 'g', 'y', 'o'];
+        diff.into_iter()
+            .map(|c| {
+                robot.proceed(c) + robot.proceed(c) * (*rearranged.get(&c).unwrap_or(&0) as i64 - 1)
+            })
+            .sum()
     }
+}
+
+pub(crate) fn rearrange(moves: String) -> HashMap<char, usize> {
+    let mut counted: HashMap<char, usize> = HashMap::new();
+    for c in moves.chars() {
+        *counted.entry(c).or_insert(0) += 1;
+    }
+    counted
 }
 
 struct Robot {
@@ -65,7 +82,7 @@ mod tests {
     fn test_a() {
         let task = T::new(&format!("test{DAY}"));
         let result = task.task_a();
-        assert_eq!(result, 11);
+        assert_eq!(result, 37);
     }
 
     #[test]
@@ -79,13 +96,13 @@ mod tests {
     fn test_b() {
         let task = T::new(&format!("test{DAY}"));
         let result = task.task_b();
-        assert_eq!(result, -1);
+        assert_eq!(result, 55);
     }
 
     #[test]
     fn task_b() {
         let task = T::new(&format!("{DAY}"));
         let result = task.task_b();
-        assert_eq!(result, -1);
+        assert_eq!(result, 5869);
     }
 }
